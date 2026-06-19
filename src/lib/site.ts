@@ -14,8 +14,10 @@ export const site = {
   /** 연락처 / 위치 */
   phone: "02-1234-5678",
   phoneHref: "tel:0212345678",
-  kakaoUrl: "https://pf.kakao.com/_example", // 카카오톡 채널
-  instagramUrl: "https://instagram.com/example",
+  // 실제 계정 URL을 넣으면 푸터에 링크가 노출됩니다. 비워두면(""): 링크 숨김.
+  // (주의: 아무 값이나 넣지 말 것 — instagram.com/example 같은 건 실존 타인 계정으로 연결됨)
+  kakaoUrl: "", // 카카오톡 채널 (예: https://pf.kakao.com/_내채널)
+  instagramUrl: "", // 인스타 (예: https://instagram.com/내핸들)
   address: "서울특별시 마포구 연남로 123, 2층",
   addressShort: "연남동 · 홍대입구역 3번 출구 도보 5분",
   /** 네이버 지도 길찾기 (가게명 검색 링크로 교체) */

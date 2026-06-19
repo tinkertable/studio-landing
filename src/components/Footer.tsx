@@ -20,14 +20,20 @@ export function Footer() {
               {site.phone}
             </a>
           </p>
-          <div className="mt-4 flex gap-4">
-            <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-moss">
-              Instagram
-            </a>
-            <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-moss">
-              카카오톡
-            </a>
-          </div>
+          {(site.instagramUrl || site.kakaoUrl) && (
+            <div className="mt-4 flex gap-4">
+              {site.instagramUrl && (
+                <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-moss">
+                  Instagram
+                </a>
+              )}
+              {site.kakaoUrl && (
+                <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className="text-muted hover:text-moss">
+                  카카오톡
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
