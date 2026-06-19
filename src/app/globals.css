@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
+/*
+  ─────────────────────────────────────────────
+  디자인 토큰 — 색/폰트만 여기서 바꾸면 전체 톤이 바뀝니다.
+  (브랜드 텍스트·가격·연락처는 src/lib/site.ts 에서 관리)
+  ─────────────────────────────────────────────
+*/
+@theme {
+  --color-cream: #faf7f2;
+  --color-sand: #efe7da;
+  --color-sand-deep: #e3d7c4;
+  --color-ink: #211e1a;
+  --color-ink-soft: #4a443c;
+  --color-muted: #8a8074;
+  --color-moss: #6c7a52;
+  --color-moss-deep: #525e3d;
+  --color-clay: #bd6b4a;
+  --color-line: #e6ddcf;
+
+  --font-sans: var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-kr), ui-serif, Georgia, serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-cream);
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 진입 애니메이션 (스크롤 시 페이드업) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 폼 입력 공통 스타일 */
+.input {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-cream);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.input::placeholder {
+  color: var(--color-muted);
+}
+.input:focus {
+  border-color: var(--color-moss);
+  box-shadow: 0 0 0 3px rgba(108, 122, 82, 0.15);
 }
