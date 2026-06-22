@@ -33,16 +33,16 @@ export function Hero() {
             거북목·라운드숄더·재활까지, 통증의 원인부터 바로잡습니다.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <a
               href="#reserve"
-              className="rounded-full bg-ink px-7 py-3.5 text-base font-semibold text-cream shadow-lg shadow-ink/10 transition-transform hover:-translate-y-0.5 hover:bg-moss-deep"
+              className="w-full rounded-full bg-ink px-7 py-3.5 text-center text-base font-semibold text-cream shadow-lg shadow-ink/10 transition-transform hover:-translate-y-0.5 hover:bg-moss-deep sm:w-auto"
             >
               29,000원 체험 예약하기
             </a>
             <a
               href={site.phoneHref}
-              className="rounded-full border border-ink/15 px-7 py-3.5 text-base font-semibold text-ink transition-colors hover:bg-sand/60"
+              className="w-full rounded-full border border-ink/15 px-7 py-3.5 text-center text-base font-semibold text-ink transition-colors hover:bg-sand/60 sm:w-auto"
             >
               {site.phone}
             </a>
