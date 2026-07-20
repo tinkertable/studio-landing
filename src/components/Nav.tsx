@@ -1,44 +1,29 @@
-import Link from "next/link";
-import { site } from "@/lib/site";
-
 const links = [
-  { href: "#programs", label: "프로그램" },
-  { href: "#pricing", label: "가격" },
-  { href: "#trainers", label: "강사진" },
-  { href: "#location", label: "오시는 길" },
+  { href: "#journey", label: "1:1 저니" },
+  { href: "#lessons", label: "수업" },
+  { href: "#trainers", label: "강사" },
+  { href: "#membership", label: "멤버십" },
 ];
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-cream/80 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link href="#top" className="flex flex-col leading-none">
-          <span className="text-lg font-black tracking-tight text-ink">
-            {site.brand}
-          </span>
-          <span className="text-[10px] font-medium tracking-[0.25em] text-moss">
-            {site.brandEn}
-          </span>
-        </Link>
-
-        <ul className="hidden items-center gap-8 md:flex">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-void/70 backdrop-blur-md">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <a href="#top" className="font-serif text-lg tracking-tight text-cream">
+          코어무브 <span className="text-brass">필라테스</span>
+        </a>
+        <div className="hidden items-center gap-8 text-sm text-fog md:flex">
           {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-sm font-medium text-ink-soft transition-colors hover:text-moss"
-              >
-                {l.label}
-              </a>
-            </li>
+            <a key={l.href} href={l.href} className="transition-colors hover:text-cream">
+              {l.label}
+            </a>
           ))}
-        </ul>
-
+        </div>
         <a
           href="#reserve"
-          className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition-transform hover:-translate-y-0.5 hover:bg-moss-deep"
+          className="rounded-full border border-brass/50 px-4 py-2 text-sm text-brass transition-colors hover:bg-brass hover:text-void"
         >
-          체험 예약
+          상담 예약
         </a>
       </nav>
     </header>

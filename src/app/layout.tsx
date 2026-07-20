@@ -38,7 +38,7 @@ export default function RootLayout({
       lang="ko"
       className={`${notoSans.variable} ${notoSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-ink">
+      <body className="min-h-full flex flex-col bg-void text-cream">
         {children}
       </body>
     </html>

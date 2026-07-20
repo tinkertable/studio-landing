@@ -1,13 +1,12 @@
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Stats } from "@/components/Stats";
-import { Programs } from "@/components/Programs";
-import { Features } from "@/components/Features";
-import { Reviews } from "@/components/Reviews";
-import { Pricing } from "@/components/Pricing";
+import { Philosophy } from "@/components/Philosophy";
+import { Journey } from "@/components/Journey";
+import { Lessons } from "@/components/Lessons";
 import { Trainers } from "@/components/Trainers";
+import { Reviews } from "@/components/Reviews";
+import { Membership } from "@/components/Membership";
 import { ReservationForm } from "@/components/ReservationForm";
-import { Location } from "@/components/Location";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -16,14 +15,13 @@ export default function Home() {
       <Nav />
       <main className="flex-1">
         <Hero />
-        <Stats />
-        <Programs />
-        <Features />
-        <Reviews />
-        <Pricing />
+        <Philosophy />
+        <Journey />
+        <Lessons />
         <Trainers />
+        <Reviews />
+        <Membership />
         <ReservationForm />
-        <Location />
       </main>
       <Footer />
     </>

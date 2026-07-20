@@ -2,29 +2,29 @@
 
 /*
   ─────────────────────────────────────────────
-  디자인 토큰 — 색/폰트만 여기서 바꾸면 전체 톤이 바뀝니다.
+  디자인 토큰 — 다크 무디 부티크 (코어무브 필라테스)
+  색/폰트만 여기서 바꾸면 전체 톤이 바뀝니다.
   (브랜드 텍스트·가격·연락처는 src/lib/site.ts 에서 관리)
   ─────────────────────────────────────────────
 */
 @theme {
-  --color-cream: #faf7f2;
-  --color-sand: #efe7da;
-  --color-sand-deep: #e3d7c4;
-  --color-ink: #211e1a;
-  --color-ink-soft: #4a443c;
-  --color-muted: #8a8074;
-  --color-moss: #6c7a52;
-  --color-moss-deep: #525e3d;
-  --color-clay: #bd6b4a;
-  --color-line: #e6ddcf;
+  --color-void: #141110; /* 배경 — 따뜻한 에스프레소 니어블랙 */
+  --color-espresso: #1c1713; /* 패널 */
+  --color-panel: #241d17; /* 카드 */
+  --color-cream: #f2ebe0; /* 텍스트 (밝은 아이보리) */
+  --color-fog: #a99e93; /* 뮤트 텍스트 */
+  --color-fog-dim: #6f665d; /* 더 흐린 텍스트/플레이스홀더 */
+  --color-brass: #c9a86a; /* 액센트 — 샴페인 브래스 (유일한 포인트색) */
+  --color-brass-deep: #a8864a;
+  --color-line: #2c2620; /* 경계선 */
 
   --font-sans: var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif-kr), ui-serif, Georgia, serif;
 }
 
 :root {
-  --background: var(--color-cream);
-  --foreground: var(--color-ink);
+  --background: var(--color-void);
+  --foreground: var(--color-cream);
 }
 
 html {
@@ -54,22 +54,22 @@ body {
   animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* 폼 입력 공통 스타일 */
+/* 폼 입력 공통 스타일 — 다크 */
 .input {
   width: 100%;
-  border-radius: 0.875rem;
+  border-radius: 0.75rem;
   border: 1px solid var(--color-line);
-  background: var(--color-cream);
-  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.8rem 1rem;
   font-size: 0.95rem;
-  color: var(--color-ink);
+  color: var(--color-cream);
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .input::placeholder {
-  color: var(--color-muted);
+  color: var(--color-fog-dim);
 }
 .input:focus {
-  border-color: var(--color-moss);
-  box-shadow: 0 0 0 3px rgba(108, 122, 82, 0.15);
+  border-color: var(--color-brass);
+  box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.16);
 }

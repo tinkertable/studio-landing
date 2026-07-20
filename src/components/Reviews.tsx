@@ -1,29 +1,27 @@
 import { reviews } from "@/lib/site";
-import { SectionHeading } from "./SectionHeading";
 
 export function Reviews() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-      <SectionHeading label="Reviews" title="회원들의 진짜 후기" center />
+    <section className="bg-espresso py-24 md:py-32">
+      <div className="mx-auto max-w-5xl px-6">
+        <div className="text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.28em] text-brass">VOICES</p>
+          <h2 className="mt-6 font-serif text-4xl text-cream md:text-5xl">회원의 목소리</h2>
+        </div>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {reviews.map((r) => (
-          <figure
-            key={r.author}
-            className="flex flex-col rounded-3xl border border-line bg-cream p-7"
-          >
-            <div className="mb-4 text-moss" aria-label="별점 5점">
-              {"★★★★★"}
-            </div>
-            <blockquote className="flex-1 leading-relaxed text-ink-soft">
-              &ldquo;{r.text}&rdquo;
-            </blockquote>
-            <figcaption className="mt-6 border-t border-line pt-4">
-              <span className="font-semibold text-ink">{r.author}</span>
-              <span className="ml-2 text-sm text-muted">{r.tag}</span>
-            </figcaption>
-          </figure>
-        ))}
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
+          {reviews.map((r) => (
+            <figure key={r.author}>
+              <div className="font-serif text-4xl leading-none text-brass/50">&ldquo;</div>
+              <blockquote className="mt-3 font-serif text-lg leading-relaxed text-cream/90 break-keep">
+                {r.text}
+              </blockquote>
+              <figcaption className="mt-5 text-sm text-fog">
+                — {r.author} · {r.tag}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );
